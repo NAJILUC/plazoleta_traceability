@@ -3,8 +3,10 @@ package com.pragma.traceability.api.config;
 import com.pragma.traceability.api.dto.response.common.ErrorCode;
 import com.pragma.traceability.api.dto.response.common.ErrorResponse;
 import com.pragma.traceability.api.mapper.response.DomainErrorMapper;
+import com.pragma.traceability.api.mapper.response.PlazoletaIntegrationErrorMapper;
 import com.pragma.traceability.api.mapper.response.UserIntegrationErrorMapper;
 import com.pragma.traceability.model.exceptions.DomainException;
+import com.pragma.traceability.model.plazoleta.exceptions.PlazoletaIntegrationException;
 import com.pragma.traceability.model.user.exceptions.UserIntegrationException;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -23,6 +25,7 @@ public class GlobalExceptionHandler {
 
     private final DomainErrorMapper domainErrorMapper;
     private final UserIntegrationErrorMapper userIntegrationErrorMapper;
+    private final PlazoletaIntegrationErrorMapper plazoletaIntegrationErrorMapper;
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ErrorResponse> handleValidationErrors(
@@ -77,6 +80,26 @@ public class GlobalExceptionHandler {
             UserIntegrationException exception) {
 
         ErrorCode errorCode = userIntegrationErrorMapper.toErrorCode(
+                exception.getError()
+        );
+
+        ErrorResponse response = new ErrorResponse(
+                errorCode.getCode(),
+                errorCode.getDescription()
+        );
+
+        log.error("Error de integración: {}", errorCode.getCode());
+
+        return ResponseEntity
+                .status(errorCode.getHttpStatus())
+                .body(response);
+    }
+
+    @ExceptionHandler(PlazoletaIntegrationException.class)
+    public ResponseEntity<ErrorResponse> handlePlazoletaIntegrationException(
+            PlazoletaIntegrationException exception) {
+
+        ErrorCode errorCode = plazoletaIntegrationErrorMapper.toErrorCode(
                 exception.getError()
         );
 
