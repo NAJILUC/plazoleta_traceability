@@ -7,8 +7,6 @@ import com.pragma.traceability.model.plazoleta.OrderEmployee;
 import com.pragma.traceability.model.plazoleta.exceptions.PlazoletaIntegrationError;
 import com.pragma.traceability.model.plazoleta.exceptions.PlazoletaIntegrationException;
 import com.pragma.traceability.model.plazoleta.gateways.PlazoletaGateway;
-import com.pragma.traceability.model.user.exceptions.UserIntegrationError;
-import com.pragma.traceability.model.user.exceptions.UserIntegrationException;
 import io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.core.ParameterizedTypeReference;

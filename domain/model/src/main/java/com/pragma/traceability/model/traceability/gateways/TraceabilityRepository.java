@@ -9,4 +9,6 @@ public interface TraceabilityRepository {
     Traceability save(Traceability traceability);
 
     List<Traceability> checkTraceability(Long clientId, Long orderId);
+
+    List<Traceability> findByOrderIdIn(List<Long> orderIds);
 }

@@ -1,6 +1,8 @@
 package com.pragma.traceability.api.rest;
 
 import com.pragma.traceability.api.dto.request.CreateTraceabilityRequest;
+import com.pragma.traceability.api.dto.response.EmployeeEfficiencyResponse;
+import com.pragma.traceability.api.dto.response.OrderEfficiencyResponse;
 import com.pragma.traceability.api.dto.response.TraceabilityResponse;
 import com.pragma.traceability.api.handler.TraceabilityHandler;
 import io.swagger.v3.oas.annotations.Operation;
@@ -67,5 +69,45 @@ public class TraceabilityController {
         return ResponseEntity
                 .status(HttpStatus.OK)
                 .body(traceabilityResponses);
+    }
+
+    @Operation(summary = "Check order efficiency")
+    @ApiResponses(value = {
+            @ApiResponse(
+                    responseCode = "200",
+                    description = "Orders efficiency"
+            ),
+            @ApiResponse(
+                    responseCode = "404",
+                    description = "User has not restaurant"
+            )
+    })
+    @GetMapping("/order-efficiency")
+    @PreAuthorize("hasRole('Propietario')")
+    public ResponseEntity<List<OrderEfficiencyResponse>> checkOrderEfficiency() {
+        List<OrderEfficiencyResponse> orderEfficiencyResponses = traceabilityHandler.checkOrderEfficiency();
+        return ResponseEntity
+                .status(HttpStatus.OK)
+                .body(orderEfficiencyResponses);
+    }
+
+    @Operation(summary = "Check employee efficiency")
+    @ApiResponses(value = {
+            @ApiResponse(
+                    responseCode = "200",
+                    description = "Employees efficiency"
+            ),
+            @ApiResponse(
+                    responseCode = "404",
+                    description = "User has not restaurant"
+            )
+    })
+    @GetMapping("/employee-efficiency")
+    @PreAuthorize("hasRole('Propietario')")
+    public ResponseEntity<List<EmployeeEfficiencyResponse>> checkEmployeeEfficiency() {
+        List<EmployeeEfficiencyResponse> employeeEfficiencyResponses = traceabilityHandler.checkEmployeeEfficiency();
+        return ResponseEntity
+                .status(HttpStatus.OK)
+                .body(employeeEfficiencyResponses);
     }
 }

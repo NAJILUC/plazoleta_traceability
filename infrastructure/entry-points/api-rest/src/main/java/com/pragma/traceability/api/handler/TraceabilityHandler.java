@@ -1,6 +1,8 @@
 package com.pragma.traceability.api.handler;
 
 import com.pragma.traceability.api.dto.request.CreateTraceabilityRequest;
+import com.pragma.traceability.api.dto.response.EmployeeEfficiencyResponse;
+import com.pragma.traceability.api.dto.response.OrderEfficiencyResponse;
 import com.pragma.traceability.api.dto.response.TraceabilityResponse;
 import com.pragma.traceability.api.mapper.request.TraceabilityRequestMapper;
 import com.pragma.traceability.api.mapper.response.TraceabilityResponseMapper;
@@ -28,5 +30,13 @@ public class TraceabilityHandler {
         return traceabilityUseCase.checkTraceability(userLoggedId, orderId).stream()
                 .map(traceabilityResponseMapper::toTraceabilityResponse)
                 .toList();
+    }
+
+    public List<OrderEfficiencyResponse> checkOrderEfficiency() {
+        return traceabilityResponseMapper.toOrderEfficiencyResponseList(traceabilityUseCase.getOrdersEfficiency());
+    }
+
+    public List<EmployeeEfficiencyResponse> checkEmployeeEfficiency(){
+        return traceabilityResponseMapper.toEmployeeEfficiencyResponseList(traceabilityUseCase.getEmployeesEfficiency());
     }
 }
