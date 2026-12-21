@@ -10,5 +10,5 @@ import org.mapstruct.ReportingPolicy;
         unmappedSourcePolicy = ReportingPolicy.IGNORE)
 public interface TraceabilityRequestMapper {
 
-    Traceability totraTraceability(CreateTraceabilityRequest createTraceabilityRequest);
+    Traceability toTraceability(CreateTraceabilityRequest createTraceabilityRequest);
 }

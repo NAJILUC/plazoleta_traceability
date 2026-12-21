@@ -93,80 +93,6 @@ class TraceabilityUseCaseTest {
     }
 
     @Test
-    void shouldThrowExceptionWhenClientOrEmployeeIdIsMissing() {
-        // Given
-        traceability.setClientId(null);
-        traceability.setEmployeeId(null);
-
-        // When & Then
-        DomainException exception = assertThrows(
-                DomainException.class,
-                () -> traceabilityUseCase.createTraceability(traceability)
-        );
-
-        assertEquals(
-                DomainError.CLIENT_OR_EMPLOYEE_ID_REQUIRED,
-                exception.getError()
-        );
-
-        verify(userGateway, never()).validateUserByIdAndEmail(any());
-        verify(traceabilityRepository, never()).save(any(Traceability.class));
-    }
-
-    @Test
-    void shouldThrowExceptionWhenBothClientAndEmployeeIdsAreProvided() {
-        // Given
-        traceability.setEmployeeId(2L);
-
-        // When & Then
-        DomainException exception = assertThrows(
-                DomainException.class,
-                () -> traceabilityUseCase.createTraceability(traceability)
-        );
-
-        assertEquals(DomainError.ONLY_ONE_ID, exception.getError());
-        verify(userGateway, never()).validateUserByIdAndEmail(any());
-        verify(traceabilityRepository, never()).save(any(Traceability.class));
-    }
-
-    @Test
-    void shouldThrowExceptionWhenClientOrEmployeeEmailIsMissing() {
-        // Given
-        traceability.setClientEmail(null);
-        traceability.setEmployeeEmail(null);
-
-        // When & Then
-        DomainException exception = assertThrows(
-                DomainException.class,
-                () -> traceabilityUseCase.createTraceability(traceability)
-        );
-
-        assertEquals(
-                DomainError.CLIENT_OR_EMPLOYEE_EMAIL_REQUIRED,
-                exception.getError()
-        );
-
-        verify(userGateway, never()).validateUserByIdAndEmail(any());
-        verify(traceabilityRepository, never()).save(any(Traceability.class));
-    }
-
-    @Test
-    void shouldThrowExceptionWhenBothClientAndEmployeeEmailsAreProvided() {
-        // Given
-        traceability.setEmployeeEmail("empleado@email.com");
-
-        // When & Then
-        DomainException exception = assertThrows(
-                DomainException.class,
-                () -> traceabilityUseCase.createTraceability(traceability)
-        );
-
-        assertEquals(DomainError.ONLY_ONE_EMAIL, exception.getError());
-        verify(userGateway, never()).validateUserByIdAndEmail(any());
-        verify(traceabilityRepository, never()).save(any(Traceability.class));
-    }
-
-    @Test
     void shouldCheckTraceabilitySuccessfully() {
         // Given
         Traceability secondTraceability = Traceability.builder()
@@ -206,5 +132,20 @@ class TraceabilityUseCaseTest {
         verify(traceabilityRepository).checkTraceability(1L, 10L);
     }
 
+    @Test
+    void shouldNotSaveTraceabilityWhenUserValidationFails() {
+        // Given
+        doThrow(new RuntimeException("User service unavailable"))
+                .when(userGateway)
+                .validateUserByIdAndEmail(any());
+
+        // When & Then
+        assertThrows(
+                RuntimeException.class,
+                () -> traceabilityUseCase.createTraceability(traceability)
+        );
+        verify(userGateway).validateUserByIdAndEmail(any());
+        verify(traceabilityRepository, never()).save(any(Traceability.class));
+    }
 
 }

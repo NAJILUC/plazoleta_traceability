@@ -20,7 +20,7 @@ public class TraceabilityHandler {
     private final TraceabilityResponseMapper traceabilityResponseMapper;
 
     public void createTraceability(CreateTraceabilityRequest createTraceabilityRequest){
-        Traceability traceability = traceabilityRequestMapper.totraTraceability(createTraceabilityRequest);
+        Traceability traceability = traceabilityRequestMapper.toTraceability(createTraceabilityRequest);
         traceabilityUseCase.createTraceability(traceability);
     }
 

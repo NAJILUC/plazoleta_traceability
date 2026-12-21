@@ -18,24 +18,12 @@ public class TraceabilityUseCase {
     private final UserGateway userGateway;
 
     public void createTraceability(Traceability traceability) {
-        traceability.setDate(Instant.now());
         validateIdAndEmailFields(traceability);
+        traceability.setDate(Instant.now());
         traceabilityRepository.save(traceability);
     }
 
     private void validateIdAndEmailFields(Traceability traceability) {
-        if (traceability.getClientId() == null && traceability.getEmployeeId() == null) {
-            throw new DomainException(DomainError.CLIENT_OR_EMPLOYEE_ID_REQUIRED);
-        }
-        if (traceability.getClientId() != null && traceability.getEmployeeId() != null) {
-            throw new DomainException(DomainError.ONLY_ONE_ID);
-        }
-        if (traceability.getClientEmail() == null && traceability.getEmployeeEmail() == null) {
-            throw new DomainException(DomainError.CLIENT_OR_EMPLOYEE_EMAIL_REQUIRED);
-        }
-        if (traceability.getClientEmail() != null && traceability.getEmployeeEmail() != null) {
-            throw new DomainException(DomainError.ONLY_ONE_EMAIL);
-        }
         ValidateUserByIdAndEmail validateUserByIdAndEmail = ValidateUserByIdAndEmail.builder()
                 .userEmail(traceability.getClientEmail() != null ? traceability.getClientEmail() : traceability.getEmployeeEmail())
                 .userId(traceability.getClientId() != null ? traceability.getClientId() : traceability.getEmployeeId())

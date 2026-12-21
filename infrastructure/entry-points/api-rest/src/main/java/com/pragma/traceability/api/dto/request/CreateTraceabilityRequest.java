@@ -12,8 +12,10 @@ public class CreateTraceabilityRequest {
 
     @NotNull(message = "Campo obligatorio")
     private Long orderId;
+    @NotNull
     private Long clientId;
     @Email(message = "Debe ser un email valido")
+    @NotBlank
     private String clientEmail;
     @NotBlank(message = "Campo obligatorio")
     private String previousStatus;
