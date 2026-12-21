@@ -1,4 +1,4 @@
-package com.pragma.traceability.api;
+package com.pragma.traceability.api.rest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.GetMapping;
