@@ -29,4 +29,11 @@ public class TraceabilityMongoRepositoryAdapter extends AdapterOperations<Tracea
                 .map(document -> mapper.map(document, Traceability.class))
                 .toList();
     }
+
+    @Override
+    public List<Traceability> findByOrderIdIn(List<Long> orderIds) {
+        return repository.findByOrderIdIn(orderIds).stream()
+                .map(document -> mapper.map(document, Traceability.class))
+                .toList();
+    }
 }

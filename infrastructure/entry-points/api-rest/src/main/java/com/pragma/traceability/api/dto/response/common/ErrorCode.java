@@ -30,6 +30,8 @@ public enum ErrorCode {
     USER_SERVICE_UNAVAILABLE("EX01", "Servicio de usuarios no disponible", HttpStatus.SERVICE_UNAVAILABLE),
     USER_NOT_FOUND("US04", "El usuario no se encontró", HttpStatus.NOT_FOUND),
     INVALID_USER_BY_ID_AND_EMAIL("US08", "El ID y correo del usuario no coinciden", HttpStatus.BAD_REQUEST),
+    USER_HAS_NOT_RESTAURANT("RE02", "El usuario no tiene restaurante asignado", HttpStatus.NOT_FOUND),
+    PLAZOLETA_SERVICE_UNAVAILABLE("EX02", "Servicio de plazoleta no disponible", HttpStatus.NOT_FOUND),
     ;
 
     private final String code;

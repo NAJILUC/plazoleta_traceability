@@ -36,6 +36,7 @@ adapter:
   restconsumer:
     url:
       user-service: "${USER_SERVICE_URL:http://localhost:8080/users/v1/}"
+      plazoleta-service: "${PLAZOLETA_SERVICE_URL:http://localhost:8090/plazoleta/v1/}"
 resilience4j:
   circuitbreaker:
     instances:

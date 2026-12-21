@@ -9,4 +9,6 @@ import java.util.List;
 public interface TraceabilityMongoDBRepository extends MongoRepository<TraceabilityCollection, String>, QueryByExampleExecutor<TraceabilityCollection> {
 
     List<TraceabilityCollection> findByClientIdAndOrderIdOrderByDateAsc(Long clientId, Long orderId);
+
+    List<TraceabilityCollection> findByOrderIdIn(List<Long> orderIds);
 }

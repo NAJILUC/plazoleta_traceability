@@ -9,6 +9,7 @@ import com.pragma.traceability.model.user.exceptions.UserIntegrationError;
 import com.pragma.traceability.model.user.exceptions.UserIntegrationException;
 import com.pragma.traceability.model.user.gateways.UserGateway;
 import io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.http.HttpHeaders;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -23,7 +24,7 @@ public class RestConsumer implements UserGateway {
     private final RestClient restClient;
     private final ValidateUserByIdAndEmailMapper validateUserByIdAndEmailMapper;
 
-    public RestConsumer(RestClient restClient, ValidateUserByIdAndEmailMapper validateUserByIdAndEmailMapper) {
+    public RestConsumer(@Qualifier("getRestClient") RestClient restClient, ValidateUserByIdAndEmailMapper validateUserByIdAndEmailMapper) {
         this.restClient = restClient;
         this.validateUserByIdAndEmailMapper = validateUserByIdAndEmailMapper;
     }
